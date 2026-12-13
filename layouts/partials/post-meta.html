@@ -1,0 +1,9 @@
+{{- /* Date · reading time · type label, shown on the Blog list and on each post. */}}
+                    <p class="page-meta post-meta">
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                        <span aria-hidden="true">·</span>
+                        <span>{{ .ReadingTime }} min read</span>
+                        {{- with .Params.postType }}
+                        <span class="post-type">{{ . }}</span>
+                        {{- end }}
+                    </p>

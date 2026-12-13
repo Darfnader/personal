@@ -1,0 +1,26 @@
+{{- /* Blog page: content/posts/_index.md (intro) + every post, newest first. */}}
+{{ define "main" }}
+    <main class="prose posts">
+        <div class="page-head">
+            <h1>{{ .Title }}</h1>
+        </div>
+
+        {{ .Content }}
+
+        {{- with .RegularPages.ByDate.Reverse }}
+        <ul class="post-list">
+        {{- range . }}
+            <li>
+                <a class="post-card" href="{{ .RelPermalink }}">
+                    {{- partial "post-meta.html" . }}
+                    <h2>{{ .Title }}</h2>
+                    <p class="post-excerpt">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
+                </a>
+            </li>
+        {{- end }}
+        </ul>
+        {{- else }}
+        <p class="page-meta">No posts yet.</p>
+        {{- end }}
+    </main>
+{{ end }}

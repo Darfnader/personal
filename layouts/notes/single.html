@@ -1,0 +1,28 @@
+{{- /* A single note: content/notes/<topic>/<note>.md
+       Front matter: title, description, date, weight, toc (true = "On this page" box). */}}
+{{ define "main" }}
+    <main class="prose note">
+        <div class="page-head">
+            {{- partial "breadcrumbs.html" . }}
+            <h1>{{ .Title }}</h1>
+            {{- if not .Lastmod.IsZero }}
+            <p class="page-meta">Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></p>
+            {{- end }}
+        </div>
+
+        {{- if and .Params.toc .Fragments.Identifiers }}
+        <details class="page-toc" open>
+            <summary>On this page</summary>
+            {{ .TableOfContents }}
+        </details>
+        {{- end }}
+
+        <div class="article">
+            {{ .Content }}
+        </div>
+
+        {{- with .Parent }}
+        <p class="back-link"><a href="{{ .RelPermalink }}">← Back to {{ .LinkTitle }}</a></p>
+        {{- end }}
+    </main>
+{{ end }}

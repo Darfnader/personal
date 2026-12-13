@@ -1,0 +1,12 @@
+{{- /* "Academic Notes › Topic" trail above a page's title.
+       Lists the page's parent sections, skipping the home page. */}}
+{{- $trail := slice }}
+{{- range .Ancestors.Reverse }}{{ if not .IsHome }}{{ $trail = $trail | append . }}{{ end }}{{ end }}
+{{- with $trail }}
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+            {{- range $i, $p := . }}
+                {{- if $i }}<span class="crumb-sep" aria-hidden="true">›</span>{{ end }}
+                <a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a>
+            {{- end }}
+            </nav>
+{{- end }}

@@ -12,6 +12,10 @@ uglyURLs = true
 # This site has no blog/tags yet, so skip the extra pages Hugo would generate.
 disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 
+# Length (in words) of the automatic excerpt shown on the Blog page when a
+# post has no `description`.
+summaryLength = 40
+
 [markup.goldmark.extensions.typographer]
   # Leave quotes and dashes exactly as typed (don't auto-convert to curly quotes).
   disable = true
@@ -19,6 +23,11 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 [markup.goldmark.renderer]
   # Allow plain HTML inside .md files when Markdown isn't enough.
   unsafe = true
+
+# "On this page" box for notes with `toc: true`: lists ## and ### headings.
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
 
 # ---------------------------------------------------------------------------
 # Navigation menu. "weight" sets the order; "parent" puts an item in a dropdown.
@@ -55,8 +64,25 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 
   [[menus.main]]
     name = "Research"
-    pageRef = "/research"
+    identifier = "research"
     weight = 30
+
+  [[menus.main]]
+    name = "Research Statement"
+    pageRef = "/research"
+    parent = "research"
+    weight = 31
+
+  [[menus.main]]
+    name = "Academic Notes"
+    pageRef = "/notes"
+    parent = "research"
+    weight = 32
+
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/posts"
+    weight = 45
 
   [[menus.main]]
     name = "CV"

@@ -207,8 +207,88 @@ looks, except where noted.
   get the plain stacked menu instead. Styles: "Phones" section of
   `static/css/style.css`. Desktop is unchanged.
 
+- **Research dropdown, Academic Notes and Blog** (see section 8).
+
 ## 7. Going back
 
 - `git switch main` returns to the original HTML site at any time. The two
   branches are independent.
 - The archive folder in section 2 is a second, separate safety copy.
+
+---
+
+## 8. Academic Notes and Blog
+
+Added 2026-12-13 (hugo branch only).
+
+### Menu
+- **Research** is now a dropdown (like Teaching) with **Research Statement**
+  (`/research.html`, unchanged) and **Academic Notes** (`/notes/`).
+- **Blog** is a new top-level link to `/posts/`. The home page's blog icon now
+  points there too (`content/_index.md`).
+- A dropdown or link is highlighted on its own pages *and* on pages inside
+  them (for example "Research" while reading a note, "Blog" while reading a post).
+
+### Academic Notes: `content/notes/`
+
+```
+content/notes/
+├── _index.md                      ← the contents page: title + intro text
+├── example-topic-theory/          ← one folder per topic
+│   ├── _index.md                  ← topic title, description, weight
+│   ├── example-note-one.md        ← one file per note
+│   └── example-note-two.md
+└── example-topic-methods/
+    ├── _index.md
+    └── example-methods-note.md
+```
+
+- `/notes/` shows every topic as a card listing its notes: a table of contents.
+- Each topic also has its own page (`/notes/<topic>/`), and each note its own
+  page with breadcrumbs ("Academic Notes › Topic"), an "Updated" date and a
+  "← Back to topic" link.
+- **Note front matter:** `title`, `description` (shown under the title in the
+  contents), `date` (shown as "Updated"; use `lastmod:` for later revisions),
+  `weight` (order), `toc: true` (adds an "On this page" box listing the note's
+  `##` and `###` headings).
+- **Linking between notes:** `[text]({{< relref "note-file-name.md" >}})`.
+  Hugo fills in the address and reports an error if the note doesn't exist.
+- **Add a topic:** copy a topic folder, rename it (the folder name becomes part
+  of the address), edit its `_index.md`, and replace the notes inside.
+- **The examples** (`example-topic-*`) are placeholders: rename or delete them.
+
+### Blog: `content/posts/`
+
+```
+content/posts/
+├── _index.md          ← the Blog page: title + intro text
+├── example-post.md    ← one file per post or story
+└── example-story.md
+```
+
+- `/posts/` lists everything newest first, as cards with date, reading time,
+  a label and an excerpt. Each post has older/newer links at the bottom.
+- **Post front matter:** `title`, `date` (sets the order), `postType` (the
+  label, e.g. `Post` or `Story`; any word works), `description` (the excerpt;
+  without one, the first ~40 words are used, set by `summaryLength` in `hugo.toml`).
+- **New post:** copy an example, rename the file (the name becomes its address,
+  e.g. `my-first-post.md` → `/posts/my-first-post.html`), and edit the top block.
+- **The examples** are placeholders: replace or delete them.
+
+### Files added or changed
+
+| File | What |
+|---|---|
+| `hugo.toml` | Research dropdown + Blog in `[menus]`; `summaryLength`; `[markup.tableOfContents]` |
+| `content/notes/**`, `content/posts/**` | New content (placeholders) |
+| `content/_index.md` | Blog icon now links to `/posts/` |
+| `layouts/notes/list.html` | Contents page and topic pages |
+| `layouts/notes/single.html` | A note |
+| `layouts/posts/list.html` | The Blog page |
+| `layouts/posts/single.html` | A post |
+| `layouts/partials/breadcrumbs.html` | "Academic Notes › Topic" trail |
+| `layouts/partials/note-list.html` | The list of notes inside a topic card |
+| `layouts/partials/post-meta.html` | Date · reading time · label line |
+| `layouts/partials/nav.html` | Highlighting for pages inside a section |
+| `layouts/index.html` | Internal social links open in the same tab |
+| `static/css/style.css` | New "Academic Notes & Blog" section; `.prose` added to the long-form page rules so these pages share their width and spacing |

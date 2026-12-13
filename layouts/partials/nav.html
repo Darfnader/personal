@@ -13,7 +13,11 @@
             {{- if .HasChildren }}
             <li>
                 <div class="dropdown">
-                    <button class="drpbtn{{ if $page.HasMenuCurrent "main" . }} active{{ end }}">{{ .Name }}</button>
+                    {{- /* Highlighted when the current page is one of its links, or inside one
+                           (e.g. "Research" while reading a note) */}}
+                    {{- $open := $page.HasMenuCurrent "main" . }}
+                    {{- range .Children }}{{ if and .Page ($page.IsDescendant .Page) }}{{ $open = true }}{{ end }}{{ end }}
+                    <button class="drpbtn{{ if $open }} active{{ end }}">{{ .Name }}</button>
                     <div class="dropdown-content">
                     {{- range .Children }}
                         <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
@@ -22,7 +26,11 @@
                 </div>
             </li>
             {{- else }}
-            <li><a {{ if $page.IsMenuCurrent "main" . }}class="active" aria-current="page" {{ end }}href="{{ .URL }}">{{ .Name }}</a></li>
+            {{- /* Highlighted on the page itself, and on pages inside its section
+                   (e.g. "Blog" stays highlighted while reading a post) */}}
+            {{- $here := $page.IsMenuCurrent "main" . }}
+            {{- $inside := and .Page (ne .Page.Kind "home") ($page.IsDescendant .Page) }}
+            <li><a {{ if or $here $inside }}class="active"{{ if $here }} aria-current="page"{{ end }} {{ end }}href="{{ .URL }}">{{ .Name }}</a></li>
             {{- end }}
         {{- end }}
         </ul>

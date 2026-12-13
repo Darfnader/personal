@@ -34,7 +34,8 @@
         <ul class="socials">
         {{- range .Params.socials }}
             <li>
-                <a href="{{ .url }}" class="soc"{{ if ne .url "#" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ .name }}">
+                {{- /* Outside sites open in a new tab; links within this site don't */}}
+                <a href="{{ .url }}" class="soc"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ .name }}">
                 <i class="{{ .icon }}" aria-hidden="true"></i>
                 </a>
             </li>
