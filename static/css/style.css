@@ -129,12 +129,58 @@ main {
    Header & navigation
    ========================================================================== */
 
-header {
-    display: flex;
-    justify-content: center;
-    padding: var(--space-6) var(--space-5);
+/* The header stays pinned to the top while the page scrolls underneath it
+   (desktop only; see the phone section below). Content shows faintly through
+   a blurred, slightly see-through background. */
+:root {
+    --header-pad-y: var(--space-4);
 }
 
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    padding: var(--header-pad-y) var(--space-5);
+    background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+    box-shadow: 0 1px 0 var(--border);
+    transition: background-color var(--dur) var(--ease);
+}
+
+/* Once the page is scrolled, fade in a soft shadow under the header.
+   Pure CSS (scroll-driven animation); browsers without support keep the
+   thin line only. */
+@supports (animation-timeline: scroll()) {
+    header {
+        animation: header-lift linear both;
+        animation-timeline: scroll();
+        animation-range: 0 120px;
+    }
+
+    @keyframes header-lift {
+        to {
+            box-shadow: 0 1px 0 var(--border), 0 8px 24px var(--shadow);
+        }
+    }
+}
+
+/* Leave room for the pinned header when jumping to #anchors on a page */
+html {
+    scroll-padding-top: 6rem;
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+/* The menu list is also a popover (the phone dropdown). On desktop, undo the
+   browser's built-in popover styling so it's simply a row in the header. */
 .nav_links {
     display: flex;
     flex-wrap: wrap;
@@ -142,13 +188,30 @@ header {
     justify-content: center;
     gap: var(--space-2);
     list-style: none;
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    color: inherit;
+    background: transparent;
+}
+
+/* Phone-only pieces of the header, hidden on desktop */
+.topnav .site-name,
+.topnav .menu-toggle {
+    display: none;
 }
 
 /* Shared look for every nav target: same padding at rest and on hover,
    so nothing shifts when the pointer moves across the menu. */
 .topnav a,
 .drpbtn,
-.theme-toggle {
+.theme-toggle,
+.menu-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -166,7 +229,8 @@ header {
 .topnav a:hover,
 .drpbtn:hover,
 .dropdown:focus-within .drpbtn,
-.theme-toggle:hover {
+.theme-toggle:hover,
+.menu-toggle:hover {
     color: var(--accent);
     background-color: var(--accent-soft);
 }
@@ -284,7 +348,7 @@ header {
         flex: 1;
         justify-content: center;
         margin-top: 0;
-        padding-bottom: calc(2.5rem + 2 * var(--space-6));
+        padding-bottom: calc(2.5rem + 2 * var(--header-pad-y));
     }
 }
 
@@ -699,33 +763,54 @@ header {
    ========================================================================== */
 
 @media (max-width: 768px) {
+    /* Slim pinned bar: site name on the left, dark mode + menu button on the right */
     header {
-        padding: var(--space-5) var(--space-4);
+        padding: var(--space-2) var(--space-4);
+    }
+
+    html {
+        scroll-padding-top: 4.5rem;
     }
 
     .topnav {
         width: 100%;
-        max-width: 20rem;
+        gap: var(--space-1);
     }
 
+    .topnav .site-name {
+        display: inline-flex;
+        margin-right: auto;   /* pushes the buttons to the right */
+        padding-left: var(--space-2);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+
+    .theme-toggle {
+        order: 2;
+    }
+
+    /* The menu list: a single column */
     .nav_links {
         flex-direction: column;
+        flex-wrap: nowrap;
         align-items: stretch;
         gap: var(--space-1);
     }
 
-    .topnav a,
-    .theme-toggle {
+    .nav_links a {
         display: flex;
+        justify-content: flex-start;
         width: 100%;
         min-height: 2.75rem;   /* comfortable touch target */
     }
 
-    /* No hover on phones: show the Teaching links inline under a label */
+    /* No hover on phones: show the Teaching links under a small label, indented */
     .drpbtn {
         display: flex;
+        justify-content: flex-start;
         width: 100%;
         min-height: 2rem;
+        margin-top: var(--space-2);
         cursor: default;
         pointer-events: none;
         font-size: 0.8rem;
@@ -733,6 +818,12 @@ header {
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--muted);
+    }
+
+    .drpbtn.active,
+    .drpbtn.active:hover {
+        color: var(--accent);
+        background: transparent;
     }
 
     .drpbtn::after {
@@ -744,7 +835,7 @@ header {
     .dropdown:focus-within .dropdown-content {
         position: static;
         min-width: 0;
-        padding: 0;
+        padding: 0 0 var(--space-2);
         border: none;
         box-shadow: none;
         background: transparent;
@@ -754,7 +845,101 @@ header {
     }
 
     .dropdown-content a {
-        justify-content: center;
+        padding-left: var(--space-6);
+    }
+
+    /* The current Teaching sub-page gets a soft highlight */
+    .dropdown-content a[aria-current="page"] {
+        color: var(--accent);
+        background-color: var(--accent-soft);
+        font-weight: 600;
+    }
+
+    /* ---- Dropdown panel: only in browsers with popover support ---------- */
+    @supports selector(:popover-open) {
+        .topnav .menu-toggle {
+            order: 3;
+            display: inline-flex;
+            width: 2.75rem;
+            min-height: 2.75rem;   /* comfortable touch target */
+            padding: 0;
+        }
+
+        /* Menu icon: three lines that turn into an X while the menu is open */
+        .menu-toggle svg {
+            width: 1.4rem;
+            height: 1.4rem;
+        }
+
+        .menu-toggle line {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+        }
+
+        .topnav:has(.nav_links:popover-open) .bar-top { transform: translateY(5px) rotate(45deg); }
+        .topnav:has(.nav_links:popover-open) .bar-mid { opacity: 0; }
+        .topnav:has(.nav_links:popover-open) .bar-bot { transform: translateY(-5px) rotate(-45deg); }
+
+        /* The panel, tucked under the right end of the bar */
+        .nav_links[popover] {
+            position: fixed;
+            inset: 4.25rem var(--space-4) auto auto;
+            width: min(18rem, calc(100vw - 2 * var(--space-4)));
+            max-height: calc(100dvh - 5.5rem);
+            overflow-y: auto;
+            padding: var(--space-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background-color: var(--surface);
+            box-shadow: 0 16px 40px var(--shadow-lg);
+            /* open/close animation */
+            opacity: 0;
+            transform: translateY(-8px) scale(0.98);
+            transform-origin: top right;
+            transition:
+                opacity var(--dur) var(--ease),
+                transform var(--dur) var(--ease),
+                overlay var(--dur) allow-discrete,
+                display var(--dur) allow-discrete;
+        }
+
+        .nav_links[popover]:not(:popover-open) {
+            display: none;
+        }
+
+        .nav_links:popover-open {
+            opacity: 1;
+            transform: none;
+        }
+
+        @starting-style {
+            .nav_links:popover-open {
+                opacity: 0;
+                transform: translateY(-8px) scale(0.98);
+            }
+        }
+
+        /* Dim the page slightly behind the open menu */
+        .nav_links::backdrop {
+            background-color: rgb(0 0 0 / 0.25);
+        }
+    }
+
+    /* ---- Older browsers without popover support: plain stacked menu ----- */
+    @supports not selector(:popover-open) {
+        header {
+            position: static;
+        }
+
+        .topnav {
+            flex-wrap: wrap;
+        }
+
+        .nav_links {
+            order: 4;
+            width: 100%;
+        }
     }
 
     .topics {

@@ -189,6 +189,24 @@ looks, except where noted.
 
 ---
 
+### Changes made after the conversion (hugo branch only)
+
+- **Pinned navigation bar (desktop).** The header now stays at the top while the page
+  scrolls underneath it, with a lightly blurred background and a soft shadow that
+  fades in once you scroll. All CSS, in the "Header & navigation" section of
+  `static/css/style.css`. Header padding went from 2rem to 1rem top/bottom
+  (`--header-pad-y`) so it takes less room.
+- **Phone menu dropdown.** On screens 768px wide or less, the header is a slim
+  pinned bar: your name (links home) on the left, the dark mode button and a
+  menu button (☰) on the right. ☰ opens the full menu as a dropdown panel
+  (the Teaching pages indented under a label, the current page highlighted),
+  and turns into ✕ while open. Tap outside, tap ✕ or press Esc to close.
+  No JavaScript: it uses the browser's built-in "popover" feature.
+  The menu `<ul>` in `layouts/partials/nav.html` carries `popover`; the
+  button carries `popovertarget="site-menu"`. Browsers too old for popovers
+  get the plain stacked menu instead. Styles: "Phones" section of
+  `static/css/style.css`. Desktop is unchanged.
+
 ## 7. Going back
 
 - `git switch main` returns to the original HTML site at any time. The two
