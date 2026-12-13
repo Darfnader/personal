@@ -1,0 +1,32 @@
+{{- /* Academic Notes pages.
+       - content/notes/_index.md          → the table of contents: every topic with its notes
+       - content/notes/<topic>/_index.md  → one topic: its sub-topics (if any) and notes */}}
+{{ define "main" }}
+    <main class="prose notes">
+        <div class="page-head">
+            {{- partial "breadcrumbs.html" . }}
+            <h1>{{ .Title }}</h1>
+        </div>
+
+        {{ .Content }}
+
+        <div class="toc-list">
+        {{- range .Sections.ByWeight }}
+            <section class="toc-topic">
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                {{- with .Description }}
+                <p class="toc-desc">{{ . }}</p>
+                {{- end }}
+                {{- partial "note-list.html" .RegularPages }}
+            </section>
+        {{- end }}
+
+        {{- with .RegularPages }}
+            <section class="toc-topic">
+                {{- if $.Sections }}<h2>Other notes</h2>{{ end }}
+                {{- partial "note-list.html" . }}
+            </section>
+        {{- end }}
+        </div>
+    </main>
+{{ end }}

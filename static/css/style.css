@@ -129,12 +129,58 @@ main {
    Header & navigation
    ========================================================================== */
 
-header {
-    display: flex;
-    justify-content: center;
-    padding: var(--space-6) var(--space-5);
+/* The header stays pinned to the top while the page scrolls underneath it
+   (desktop only; see the phone section below). Content shows faintly through
+   a blurred, slightly see-through background. */
+:root {
+    --header-pad-y: var(--space-4);
 }
 
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    padding: var(--header-pad-y) var(--space-5);
+    background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+    box-shadow: 0 1px 0 var(--border);
+    transition: background-color var(--dur) var(--ease);
+}
+
+/* Once the page is scrolled, fade in a soft shadow under the header.
+   Pure CSS (scroll-driven animation); browsers without support keep the
+   thin line only. */
+@supports (animation-timeline: scroll()) {
+    header {
+        animation: header-lift linear both;
+        animation-timeline: scroll();
+        animation-range: 0 120px;
+    }
+
+    @keyframes header-lift {
+        to {
+            box-shadow: 0 1px 0 var(--border), 0 8px 24px var(--shadow);
+        }
+    }
+}
+
+/* Leave room for the pinned header when jumping to #anchors on a page */
+html {
+    scroll-padding-top: 6rem;
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+/* The menu list is also a popover (the phone dropdown). On desktop, undo the
+   browser's built-in popover styling so it's simply a row in the header. */
 .nav_links {
     display: flex;
     flex-wrap: wrap;
@@ -142,13 +188,30 @@ header {
     justify-content: center;
     gap: var(--space-2);
     list-style: none;
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    color: inherit;
+    background: transparent;
+}
+
+/* Phone-only pieces of the header, hidden on desktop */
+.topnav .site-name,
+.topnav .menu-toggle {
+    display: none;
 }
 
 /* Shared look for every nav target: same padding at rest and on hover,
    so nothing shifts when the pointer moves across the menu. */
 .topnav a,
 .drpbtn,
-.theme-toggle {
+.theme-toggle,
+.menu-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -166,7 +229,8 @@ header {
 .topnav a:hover,
 .drpbtn:hover,
 .dropdown:focus-within .drpbtn,
-.theme-toggle:hover {
+.theme-toggle:hover,
+.menu-toggle:hover {
     color: var(--accent);
     background-color: var(--accent-soft);
 }
@@ -284,7 +348,7 @@ header {
         flex: 1;
         justify-content: center;
         margin-top: 0;
-        padding-bottom: calc(2.5rem + 2 * var(--space-6));
+        padding-bottom: calc(2.5rem + 2 * var(--header-pad-y));
     }
 }
 
@@ -382,7 +446,8 @@ header {
     min-height: 0;
 }
 
-.topic-panel p {
+/* One card per research area; the .md file's paragraphs sit inside it */
+.topic-card {
     margin-top: var(--space-4);
     padding: var(--space-4) var(--space-5);
     border: 1px solid var(--border);
@@ -391,6 +456,10 @@ header {
     color: var(--muted);
     line-height: 1.7;
     text-align: left;
+}
+
+.topic-card > * + * {
+    margin-top: 1em;
 }
 
 .js .topic-panel:not(.is-open) {
@@ -429,7 +498,8 @@ header {
 .t-statement,
 .a-statement,
 .r-statement,
-.t-materials {
+.t-materials,
+.prose {
     width: 100%;
     max-width: calc(var(--measure) + 2 * var(--space-5));
     margin: var(--space-6) auto var(--space-8);
@@ -442,6 +512,7 @@ header {
 .a-statement h1,
 .r-statement h1,
 .t-materials h1,
+.prose h1,
 .v-frame h1 {
     margin-bottom: var(--space-6);
     text-align: center;
@@ -451,7 +522,8 @@ header {
 .t-statement > * + *,
 .a-statement > * + *,
 .r-statement > * + *,
-.t-materials > * + * {
+.t-materials > * + *,
+.prose > * + * {
     margin-top: 1.25em;
 }
 
@@ -523,6 +595,325 @@ header {
     font-size: 0.95em;
     line-height: 1.6;
     color: var(--muted);
+}
+
+/* ==========================================================================
+   Academic Notes & Blog (Hugo layouts in layouts/notes/ and layouts/posts/)
+   ========================================================================== */
+
+/* Title block: breadcrumbs, heading, date line */
+.page-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    text-align: center;
+}
+
+.prose .page-head h1 {
+    margin-bottom: 0;
+}
+
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.breadcrumbs a {
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.breadcrumbs a:hover {
+    color: var(--accent);
+}
+
+.page-meta {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Readable formatting for Markdown inside notes and posts */
+.article > * + * {
+    margin-top: 1.25em;
+}
+
+.article h2 {
+    margin-top: 2em;
+    font-size: 1.4em;
+}
+
+.article h3 {
+    margin-top: 1.6em;
+    font-size: 1.15em;
+}
+
+.article ul,
+.article ol {
+    padding-left: 1.5em;
+}
+
+.article li + li {
+    margin-top: var(--space-2);
+}
+
+.article a,
+.prose > p a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: var(--transition);
+}
+
+.article a:hover,
+.prose > p a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.article blockquote {
+    padding: var(--space-2) var(--space-5);
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+    font-style: italic;
+}
+
+.article code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background-color: var(--accent-soft);
+    font-size: 0.9em;
+}
+
+.article pre {
+    padding: var(--space-4);
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+}
+
+.article pre code {
+    padding: 0;
+    background: none;
+}
+
+.article img {
+    height: auto;
+    border-radius: var(--radius);
+}
+
+.article hr {
+    border: none;
+    border-top: 1px solid var(--border);
+}
+
+/* "On this page" box at the top of a note */
+.page-toc {
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    font-size: 0.95em;
+}
+
+.page-toc summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.page-toc ul {
+    list-style: none;
+    padding-left: var(--space-4);
+}
+
+.page-toc nav > ul {
+    margin-top: var(--space-2);
+    padding-left: 0;
+}
+
+.page-toc a {
+    color: var(--muted);
+    transition: var(--transition);
+}
+
+.page-toc a:hover {
+    color: var(--accent);
+}
+
+.back-link a {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Academic Notes table of contents: one card per topic */
+.prose > .toc-list {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+}
+
+.toc-topic {
+    padding: var(--space-5);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.toc-topic h2 a {
+    transition: var(--transition);
+}
+
+.toc-topic h2 a:hover {
+    color: var(--accent);
+}
+
+.toc-desc {
+    margin-top: var(--space-1);
+    font-size: 0.95em;
+    color: var(--muted);
+}
+
+.toc-notes {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+    list-style: none;
+}
+
+.toc-topic > .toc-notes:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.toc-notes a {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.toc-notes a:hover {
+    color: var(--accent);
+    background-color: var(--accent-soft);
+}
+
+.toc-note-title {
+    font-weight: 600;
+}
+
+.toc-note-desc {
+    font-size: 0.85em;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+/* Blog list: one card per post */
+.prose > .post-list {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    list-style: none;
+}
+
+.post-card {
+    display: block;
+    padding: var(--space-5);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: var(--transition);
+}
+
+.post-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 28px var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.post-card h2 {
+    margin-top: var(--space-2);
+    transition: color var(--dur) var(--ease);
+}
+
+.post-card:hover h2 {
+    color: var(--accent);
+}
+
+.post-excerpt {
+    margin-top: var(--space-2);
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.page-head .post-meta {
+    justify-content: center;
+}
+
+.post-type {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Older / newer links at the bottom of a post */
+.prose > .post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+}
+
+.post-nav a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.post-nav a:hover {
+    color: var(--accent);
+    background-color: var(--accent-soft);
+}
+
+.post-nav span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.post-nav-newer {
+    grid-column: 2;
+    text-align: right;
 }
 
 /* ==========================================================================
@@ -694,33 +1085,54 @@ header {
    ========================================================================== */
 
 @media (max-width: 768px) {
+    /* Slim pinned bar: site name on the left, dark mode + menu button on the right */
     header {
-        padding: var(--space-5) var(--space-4);
+        padding: var(--space-2) var(--space-4);
+    }
+
+    html {
+        scroll-padding-top: 4.5rem;
     }
 
     .topnav {
         width: 100%;
-        max-width: 20rem;
+        gap: var(--space-1);
     }
 
+    .topnav .site-name {
+        display: inline-flex;
+        margin-right: auto;   /* pushes the buttons to the right */
+        padding-left: var(--space-2);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+
+    .theme-toggle {
+        order: 2;
+    }
+
+    /* The menu list: a single column */
     .nav_links {
         flex-direction: column;
+        flex-wrap: nowrap;
         align-items: stretch;
         gap: var(--space-1);
     }
 
-    .topnav a,
-    .theme-toggle {
+    .nav_links a {
         display: flex;
+        justify-content: flex-start;
         width: 100%;
         min-height: 2.75rem;   /* comfortable touch target */
     }
 
-    /* No hover on phones: show the Teaching links inline under a label */
+    /* No hover on phones: show the Teaching links under a small label, indented */
     .drpbtn {
         display: flex;
+        justify-content: flex-start;
         width: 100%;
         min-height: 2rem;
+        margin-top: var(--space-2);
         cursor: default;
         pointer-events: none;
         font-size: 0.8rem;
@@ -728,6 +1140,12 @@ header {
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--muted);
+    }
+
+    .drpbtn.active,
+    .drpbtn.active:hover {
+        color: var(--accent);
+        background: transparent;
     }
 
     .drpbtn::after {
@@ -739,7 +1157,7 @@ header {
     .dropdown:focus-within .dropdown-content {
         position: static;
         min-width: 0;
-        padding: 0;
+        padding: 0 0 var(--space-2);
         border: none;
         box-shadow: none;
         background: transparent;
@@ -749,7 +1167,101 @@ header {
     }
 
     .dropdown-content a {
-        justify-content: center;
+        padding-left: var(--space-6);
+    }
+
+    /* The current Teaching sub-page gets a soft highlight */
+    .dropdown-content a[aria-current="page"] {
+        color: var(--accent);
+        background-color: var(--accent-soft);
+        font-weight: 600;
+    }
+
+    /* ---- Dropdown panel: only in browsers with popover support ---------- */
+    @supports selector(:popover-open) {
+        .topnav .menu-toggle {
+            order: 3;
+            display: inline-flex;
+            width: 2.75rem;
+            min-height: 2.75rem;   /* comfortable touch target */
+            padding: 0;
+        }
+
+        /* Menu icon: three lines that turn into an X while the menu is open */
+        .menu-toggle svg {
+            width: 1.4rem;
+            height: 1.4rem;
+        }
+
+        .menu-toggle line {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+        }
+
+        .topnav:has(.nav_links:popover-open) .bar-top { transform: translateY(5px) rotate(45deg); }
+        .topnav:has(.nav_links:popover-open) .bar-mid { opacity: 0; }
+        .topnav:has(.nav_links:popover-open) .bar-bot { transform: translateY(-5px) rotate(-45deg); }
+
+        /* The panel, tucked under the right end of the bar */
+        .nav_links[popover] {
+            position: fixed;
+            inset: 4.25rem var(--space-4) auto auto;
+            width: min(18rem, calc(100vw - 2 * var(--space-4)));
+            max-height: calc(100dvh - 5.5rem);
+            overflow-y: auto;
+            padding: var(--space-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background-color: var(--surface);
+            box-shadow: 0 16px 40px var(--shadow-lg);
+            /* open/close animation */
+            opacity: 0;
+            transform: translateY(-8px) scale(0.98);
+            transform-origin: top right;
+            transition:
+                opacity var(--dur) var(--ease),
+                transform var(--dur) var(--ease),
+                overlay var(--dur) allow-discrete,
+                display var(--dur) allow-discrete;
+        }
+
+        .nav_links[popover]:not(:popover-open) {
+            display: none;
+        }
+
+        .nav_links:popover-open {
+            opacity: 1;
+            transform: none;
+        }
+
+        @starting-style {
+            .nav_links:popover-open {
+                opacity: 0;
+                transform: translateY(-8px) scale(0.98);
+            }
+        }
+
+        /* Dim the page slightly behind the open menu */
+        .nav_links::backdrop {
+            background-color: rgb(0 0 0 / 0.25);
+        }
+    }
+
+    /* ---- Older browsers without popover support: plain stacked menu ----- */
+    @supports not selector(:popover-open) {
+        header {
+            position: static;
+        }
+
+        .topnav {
+            flex-wrap: wrap;
+        }
+
+        .nav_links {
+            order: 4;
+            width: 100%;
+        }
     }
 
     .topics {

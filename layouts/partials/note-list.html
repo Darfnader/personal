@@ -1,0 +1,13 @@
+{{- /* A list of note links (title + description). Pass a page collection. */}}
+{{- with . }}
+                <ul class="toc-notes">
+                {{- range .ByWeight }}
+                    <li>
+                        <a href="{{ .RelPermalink }}">
+                            <span class="toc-note-title">{{ .Title }}</span>
+                            {{- with .Description }}<span class="toc-note-desc">{{ . }}</span>{{ end }}
+                        </a>
+                    </li>
+                {{- end }}
+                </ul>
+{{- end }}

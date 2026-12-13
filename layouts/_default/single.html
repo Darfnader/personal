@@ -1,0 +1,9 @@
+{{- /* Text pages (About, Research, Teaching Statement). The wrapper class comes
+       from "mainClass" in the page's front matter so the existing CSS applies. */}}
+{{ define "main" }}
+    <main class="{{ .Params.mainClass | default "a-statement" }}">
+        <h1>{{ .Title }}</h1>
+
+        {{ .Content }}
+    </main>
+{{ end }}

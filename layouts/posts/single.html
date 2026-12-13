@@ -1,0 +1,25 @@
+{{- /* A single blog post or story: content/posts/<name>.md
+       Front matter: title, date, postType (label), description (list excerpt). */}}
+{{ define "main" }}
+    <main class="prose post">
+        <div class="page-head">
+            {{- partial "breadcrumbs.html" . }}
+            <h1>{{ .Title }}</h1>
+            {{- partial "post-meta.html" . }}
+        </div>
+
+        <div class="article">
+            {{ .Content }}
+        </div>
+
+        {{- /* Newer / older post links (posts are ordered by date) */}}
+        {{- $newer := .NextInSection }}
+        {{- $older := .PrevInSection }}
+        {{- if or $newer $older }}
+        <nav class="post-nav" aria-label="More posts">
+            {{- with $older }}<a class="post-nav-older" href="{{ .RelPermalink }}"><span>← Older</span>{{ .Title }}</a>{{ end }}
+            {{- with $newer }}<a class="post-nav-newer" href="{{ .RelPermalink }}"><span>Newer →</span>{{ .Title }}</a>{{ end }}
+        </nav>
+        {{- end }}
+    </main>
+{{ end }}

@@ -1,0 +1,49 @@
+{{- /* Site navigation, built from [menus] in hugo.toml.
+       Desktop: the menu is a row across the header.
+       Phones:  a slim bar (site name + dark mode + menu button). The menu button
+                opens the list as a dropdown panel using the browser's built-in
+                popover feature (no JavaScript): tap outside or press Esc to close.
+       Styles:  "Header & navigation" and "Phones" sections of css/style.css. */}}
+    <nav class="topnav" aria-label="Main">
+        <a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+
+        <ul class="nav_links" id="site-menu" popover>
+        {{- $page := . }}
+        {{- range site.Menus.main }}
+            {{- if .HasChildren }}
+            <li>
+                <div class="dropdown">
+                    {{- /* Highlighted when the current page is one of its links, or inside one
+                           (e.g. "Research" while reading a note) */}}
+                    {{- $open := $page.HasMenuCurrent "main" . }}
+                    {{- range .Children }}{{ if and .Page ($page.IsDescendant .Page) }}{{ $open = true }}{{ end }}{{ end }}
+                    <button class="drpbtn{{ if $open }} active{{ end }}">{{ .Name }}</button>
+                    <div class="dropdown-content">
+                    {{- range .Children }}
+                        <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+                    {{- end }}
+                    </div>
+                </div>
+            </li>
+            {{- else }}
+            {{- /* Highlighted on the page itself, and on pages inside its section
+                   (e.g. "Blog" stays highlighted while reading a post) */}}
+            {{- $here := $page.IsMenuCurrent "main" . }}
+            {{- $inside := and .Page (ne .Page.Kind "home") ($page.IsDescendant .Page) }}
+            <li><a {{ if or $here $inside }}class="active"{{ if $here }} aria-current="page"{{ end }} {{ end }}href="{{ .URL }}">{{ .Name }}</a></li>
+            {{- end }}
+        {{- end }}
+        </ul>
+
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        </button>
+
+        <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="Menu" title="Menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line class="bar-top" x1="4" y1="7" x2="20" y2="7"/>
+                <line class="bar-mid" x1="4" y1="12" x2="20" y2="12"/>
+                <line class="bar-bot" x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+        </button>
+    </nav>
