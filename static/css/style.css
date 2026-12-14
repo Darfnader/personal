@@ -172,7 +172,9 @@ body::after {
 
 /* The header stays pinned to the top while the page scrolls underneath it.
    It's glass: mostly see-through with a strong blur, a bright hairline along
-   its top edge and a thin line under it. */
+   its top edge and a thin line under it. The glass is drawn on header::before
+   rather than the header itself: an element with a blur can't have blurred
+   elements inside it, and this way the dropdowns can blur the page too. */
 :root {
     --header-pad-y: var(--space-4);
 }
@@ -184,12 +186,18 @@ header {
     display: flex;
     justify-content: center;
     padding: var(--header-pad-y) var(--space-5);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background-color: color-mix(in srgb, var(--surface) 38%, transparent);
     -webkit-backdrop-filter: blur(20px) saturate(1.7);
     backdrop-filter: blur(20px) saturate(1.7);
-    box-shadow:
-        inset 0 1px 0 color-mix(in srgb, white 45%, transparent),
-        0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, white 45%, transparent);
     transition: background-color var(--dur) var(--ease);
 }
 
@@ -206,7 +214,6 @@ header {
     @keyframes header-lift {
         to {
             box-shadow:
-                inset 0 1px 0 color-mix(in srgb, white 45%, transparent),
                 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent),
                 0 10px 30px var(--shadow);
         }
@@ -318,9 +325,10 @@ html {
     padding: var(--space-2);
     display: grid;
     gap: var(--space-1);
-    /* Nearly solid: it sits inside the blurred header, and browsers can't
-       blur twice like that, so a see-through panel would show sharp text */
-    background-color: color-mix(in srgb, var(--surface) 94%, transparent);
+    /* Frosted, like the header, so text behind it can't compete */
+    background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: 0 10px 30px var(--shadow-lg);
@@ -1521,7 +1529,7 @@ html {
     /* ---- Older browsers without popover support: plain stacked menu ----- */
     @supports not selector(:popover-open) {
         header {
-            position: static;
+            position: relative;   /* not pinned, but still holds header::before */
         }
 
         .topnav {

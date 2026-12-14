@@ -227,9 +227,10 @@ looks, except where noted.
     with fine grain, on fixed layers behind the page. Grain strength is the
     `opacity` in `body::after`.
   - *Glass header*: mostly see-through with a strong blur (the `38%` in the
-    `header` rule). Desktop dropdowns stay nearly solid, because browsers
-    can't blur behind something inside an already-blurred bar; the phone menu
-    is frosted.
+    `header::before` rule). The glass is drawn on `header::before`, not the
+    header itself, so the desktop dropdowns can be frosted glass too (78%,
+    blurred); browsers can't blur inside an element that is itself blurred.
+    The phone menu is frosted as well.
   - *Translucent cards* section: every card is 72% opaque (`--card-bg`) with a
     light blur. All text sits on a card: article pages (statements, About,
     notes, posts, 404) are one card each; list pages put their title and
