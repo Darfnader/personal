@@ -5,11 +5,13 @@
        layouts/partials/resource-card.html. */}}
 {{ define "main" }}
     <main class="prose materials">
-        <div class="page-head">
-            <h1>{{ .Title }}</h1>
-        </div>
+        <div class="intro-card">
+            <div class="page-head">
+                <h1>{{ .Title }}</h1>
+            </div>
 
-        {{ .Content }}
+            {{ .Content }}
+        </div>
 
         <ul class="resource-list">
         {{- range .Pages.ByWeight }}

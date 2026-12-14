@@ -10,6 +10,7 @@
 {{ define "main" }}
     {{- $areas := (site.GetPage "/research-areas").Pages.ByWeight }}
     <main class="public-id">
+      <div class="hero-card">
         <section class="personal-id">
             <img class="prof-id" src="{{ .Params.photo | relURL }}" alt="{{ .Params.photoAlt }}">
             <h1>{{ .Title }}</h1>
@@ -41,5 +42,6 @@
             </li>
         {{- end }}
         </ul>
+      </div>
     </main>
 {{ end }}

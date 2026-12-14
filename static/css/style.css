@@ -8,16 +8,28 @@
 :root {
     color-scheme: light dark;
 
-    /* Colors */
-    --bg:          light-dark(#fbfbfa, #121416);
-    --surface:     light-dark(#ffffff, #1b1f22);
-    --text:        light-dark(#1c1c1c, #e6e6e3);
-    --muted:       light-dark(#5a5a5a, #a3a7aa);
-    --border:      light-dark(#e3e3e0, #2c3236);
-    --accent:      light-dark(#00718d, #62c6e2);
-    --accent-soft: light-dark(#e5f2f6, #173039);
-    --inverse-bg:  light-dark(#1c1c1c, #e6e6e3);
-    --inverse-fg:  light-dark(#ffffff, #121416);
+    /* Colors: neutral text, cards and buttons; olive for small accents
+       and the page background */
+    --bg:          light-dark(#f3f4ec, #0f110d);
+    --surface:     light-dark(#ffffff, #1c1d1b);
+    --text:        light-dark(#1c1c1c, #e8e8e5);
+    --muted:       light-dark(#5a5a5a, #a6a7a3);
+    --border:      light-dark(#e1e1dc, #2f302d);
+    --accent:      light-dark(#56651f, #b7c76f);
+    --accent-soft: light-dark(#ebefd6, #262c19);
+    --inverse-bg:  light-dark(#1c1c1c, #ececea);
+    --inverse-fg:  light-dark(#ffffff, #121212);
+
+    /* Page background (see "Page background"): an olive wash with two glows */
+    --wash-1: light-dark(#f5f6ee, #121410);
+    --wash-2: light-dark(#e6ead4, #181c12);
+    --glow-1: light-dark(rgb(176 190 104 / 0.55), rgb(104 122 44 / 0.42));
+    --glow-2: light-dark(rgb(140 156 70 / 0.40), rgb(70 86 28 / 0.50));
+
+    /* Cards are slightly see-through (see "Translucent cards") */
+    --card-bg:   color-mix(in srgb, var(--surface) 72%, transparent);
+    --card-blur: blur(14px) saturate(1.3);
+    --card-pad:  clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
     --shadow:      light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.45));
     --shadow-lg:   light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.6));
 
@@ -126,12 +138,41 @@ main {
 }
 
 /* ==========================================================================
+   Page background: soft olive gradient with fine grain
+   Two fixed layers behind everything, so they stay put while the page
+   scrolls (background-attachment: fixed would repaint badly on iPhone).
+   The grain is an SVG noise filter drawn by the browser: no image file.
+   ========================================================================== */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background:
+        radial-gradient(60rem 40rem at 8% -10%, var(--glow-1), transparent 70%),
+        radial-gradient(55rem 45rem at 105% 110%, var(--glow-2), transparent 70%),
+        linear-gradient(165deg, var(--wash-1), var(--wash-2));
+}
+
+body::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.26;           /* grain strength */
+    mix-blend-mode: overlay;
+}
+
+/* ==========================================================================
    Header & navigation
    ========================================================================== */
 
-/* The header stays pinned to the top while the page scrolls underneath it
-   (desktop only; see the phone section below). Content shows faintly through
-   a blurred, slightly see-through background. */
+/* The header stays pinned to the top while the page scrolls underneath it.
+   It's glass: mostly see-through with a strong blur, a bright hairline along
+   its top edge and a thin line under it. */
 :root {
     --header-pad-y: var(--space-4);
 }
@@ -143,10 +184,12 @@ header {
     display: flex;
     justify-content: center;
     padding: var(--header-pad-y) var(--space-5);
-    background-color: color-mix(in srgb, var(--bg) 90%, transparent);
-    -webkit-backdrop-filter: blur(12px) saturate(1.4);
-    backdrop-filter: blur(12px) saturate(1.4);
-    box-shadow: 0 1px 0 var(--border);
+    background-color: color-mix(in srgb, var(--surface) 38%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.7);
+    backdrop-filter: blur(20px) saturate(1.7);
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, white 45%, transparent),
+        0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
     transition: background-color var(--dur) var(--ease);
 }
 
@@ -162,7 +205,10 @@ header {
 
     @keyframes header-lift {
         to {
-            box-shadow: 0 1px 0 var(--border), 0 8px 24px var(--shadow);
+            box-shadow:
+                inset 0 1px 0 color-mix(in srgb, white 45%, transparent),
+                0 1px 0 color-mix(in srgb, var(--text) 12%, transparent),
+                0 10px 30px var(--shadow);
         }
     }
 }
@@ -272,7 +318,9 @@ html {
     padding: var(--space-2);
     display: grid;
     gap: var(--space-1);
-    background-color: var(--surface);
+    /* Nearly solid: it sits inside the blurred header, and browsers can't
+       blur twice like that, so a see-through panel would show sharp text */
+    background-color: color-mix(in srgb, var(--surface) 94%, transparent);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: 0 10px 30px var(--shadow-lg);
@@ -1044,6 +1092,99 @@ html {
 }
 
 /* ==========================================================================
+   Translucent cards: every block of text sits on a card
+   ========================================================================== */
+
+/* All cards: slightly see-through, with a light blur behind them */
+.topic-card,
+.page-toc,
+.toc-topic,
+.post-card,
+.resource-card,
+.post-nav a,
+.not-found-links a,
+.intro-card,
+.hero-card,
+.t-statement,
+.a-statement,
+.r-statement,
+.prose.note,
+.prose.post,
+.prose.not-found {
+    background-color: var(--card-bg);
+    -webkit-backdrop-filter: var(--card-blur);
+    backdrop-filter: var(--card-blur);
+}
+
+/* Cards that hold a page's text: the title + intro on list pages
+   (.intro-card), the home profile (.hero-card), and whole article pages
+   (statements, About, notes, posts, 404) */
+.intro-card,
+.hero-card,
+.t-statement,
+.a-statement,
+.r-statement,
+.prose.note,
+.prose.post,
+.prose.not-found {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 10px var(--shadow);
+}
+
+.intro-card {
+    padding: var(--card-pad);
+}
+
+.intro-card > * + * {
+    margin-top: 1.25em;
+}
+
+.intro-card > .page-head {
+    margin-bottom: var(--space-5);
+}
+
+.intro-card > p a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+/* Article pages: the page itself is the card, with a little room left at
+   the screen edges on phones */
+.t-statement,
+.a-statement,
+.r-statement,
+.prose.note,
+.prose.post,
+.prose.not-found {
+    width: auto;
+    max-width: calc(var(--measure) + 2 * var(--card-pad));
+    margin-inline: max(var(--space-4), (100% - var(--measure) - 2 * var(--card-pad)) / 2);
+    padding: var(--card-pad);
+}
+
+/* Home: photo, name, pills and icons on one profile card */
+.hero-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    width: min(100%, 40rem);
+    padding: var(--card-pad);
+}
+
+/* Cards inside a card get a quieter fill so they don't double up */
+.hero-card .topic-card,
+.prose.note .page-toc,
+.prose.post .post-nav a {
+    background-color: color-mix(in srgb, var(--text) 4%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* ==========================================================================
    CV / embedded PDFs
    ========================================================================== */
 
@@ -1106,7 +1247,7 @@ html {
 }
 
 .pdf-link:hover {
-    background-color: rgb(0 113 141 / 0.15);
+    background-color: rgb(86 101 31 / 0.18);
 }
 
 /* Loading / error messages */
@@ -1340,7 +1481,9 @@ html {
             padding: var(--space-3);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            background-color: var(--surface);
+            background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+            -webkit-backdrop-filter: blur(20px) saturate(1.6);
+            backdrop-filter: blur(20px) saturate(1.6);
             box-shadow: 0 16px 40px var(--shadow-lg);
             /* open/close animation */
             opacity: 0;

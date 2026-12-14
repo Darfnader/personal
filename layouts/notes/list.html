@@ -3,12 +3,14 @@
        - content/notes/<topic>/_index.md  → one topic: its sub-topics (if any) and notes */}}
 {{ define "main" }}
     <main class="prose notes">
-        <div class="page-head">
-            {{- partial "breadcrumbs.html" . }}
-            <h1>{{ .Title }}</h1>
-        </div>
+        <div class="intro-card">
+            <div class="page-head">
+                {{- partial "breadcrumbs.html" . }}
+                <h1>{{ .Title }}</h1>
+            </div>
 
-        {{ .Content }}
+            {{ .Content }}
+        </div>
 
         <div class="toc-list">
         {{- range .Sections.ByWeight }}

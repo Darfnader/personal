@@ -1,11 +1,13 @@
 {{- /* Blog page: content/posts/_index.md (intro) + every post, newest first. */}}
 {{ define "main" }}
     <main class="prose posts">
-        <div class="page-head">
-            <h1>{{ .Title }}</h1>
-        </div>
+        <div class="intro-card">
+            <div class="page-head">
+                <h1>{{ .Title }}</h1>
+            </div>
 
-        {{ .Content }}
+            {{ .Content }}
+        </div>
 
         {{- with .RegularPages.ByDate.Reverse }}
         <ul class="post-list">

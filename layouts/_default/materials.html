@@ -5,11 +5,13 @@
        Styles: "Research & Teaching Materials" section of css/style.css. */}}
 {{ define "main" }}
     <main class="prose materials">
-        <div class="page-head">
-            <h1>{{ .Title }}</h1>
-        </div>
+        <div class="intro-card">
+            <div class="page-head">
+                <h1>{{ .Title }}</h1>
+            </div>
 
-        {{ .Content }}
+            {{ .Content }}
+        </div>
 
         {{- with .Params.materials }}
         <ul class="resource-list">

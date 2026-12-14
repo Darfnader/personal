@@ -219,6 +219,24 @@ looks, except where noted.
 
 - **Research dropdown, Academic Notes and Blog** (see section 8).
 - **Research Materials page; Teaching Materials cards restyled to match** (see section 9).
+- **Olive redesign** (2026-12-13). All in `static/css/style.css` unless noted:
+  - *Colours* (the tokens at the top): neutral black/white/grey for text,
+    cards and buttons; olive (`--accent`) only for small accents such as an
+    opened research pill, the Dropbox/Post tags and link hovers.
+  - *Page background* section: a soft olive gradient (`--wash-*`, `--glow-*`)
+    with fine grain, on fixed layers behind the page. Grain strength is the
+    `opacity` in `body::after`.
+  - *Glass header*: mostly see-through with a strong blur (the `38%` in the
+    `header` rule). Desktop dropdowns stay nearly solid, because browsers
+    can't blur behind something inside an already-blurred bar; the phone menu
+    is frosted.
+  - *Translucent cards* section: every card is 72% opaque (`--card-bg`) with a
+    light blur. All text sits on a card: article pages (statements, About,
+    notes, posts, 404) are one card each; list pages put their title and
+    intro on an `.intro-card`; Home's photo, name, pills and icons share a
+    `.hero-card`. Those two wrappers were added to `layouts/index.html`,
+    `layouts/notes/list.html`, `layouts/posts/list.html`,
+    `layouts/_default/materials.html` and `layouts/teaching-materials/list.html`.
 
 ## 7. Going back
 
