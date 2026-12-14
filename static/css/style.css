@@ -917,6 +917,50 @@ html {
 }
 
 /* ==========================================================================
+   Page not found (layouts/404.html)
+   ========================================================================== */
+
+.not-found-code {
+    font-size: clamp(4rem, 3rem + 6vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    opacity: 0.85;
+}
+
+.not-found > p {
+    text-align: center;
+}
+
+.prose > .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    list-style: none;
+}
+
+.not-found-links a {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.not-found-links a:hover {
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
    CV / embedded PDFs
    ========================================================================== */
 

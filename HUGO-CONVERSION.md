@@ -84,6 +84,7 @@ All public addresses are the same as before, so existing links keep working
 | `layouts/teaching-materials/list.html` | Teaching Materials page with course cards |
 | `.gitignore` | Keeps Hugo's build output (`public/`) out of Git |
 | `layouts/partials/asset.html` | Adds a version code to CSS/JS links (see section 5, "Browser caching") |
+| `layouts/404.html` | The "Page not found" page (styles: "Page not found" section of `style.css`) |
 | `HUGO-CONVERSION.md` | This document |
 
 ---
@@ -149,7 +150,8 @@ edit files → commit → git push (GitHub, main branch)
   fails, the previous version stays live; open the failed build to read its log.
 - **Cloudflare drops `.html` from addresses:** `/about.html` redirects to
   `/about`. Old links keep working.
-- **Unknown addresses show the home page** (there's no custom 404 page yet).
+- **Unknown addresses show a "Page not found" page** (`layouts/404.html`,
+  built as `404.html`) with links to the main sections, and a real 404 status.
 - GitHub Pages is **unpublished**; it isn't used. The `static/CNAME` file is
   left over from GitHub Pages and is harmless.
 

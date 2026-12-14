@@ -1,0 +1,23 @@
+{{- /* "Page not found" page. Hugo builds it as public/404.html, and Cloudflare
+       Pages serves it (with a 404 status) for any address that doesn't exist.
+       Styles: "Page not found" section of css/style.css. */}}
+{{ define "main" }}
+    <main class="prose not-found">
+        <div class="page-head">
+            <p class="not-found-code" aria-hidden="true">404</p>
+            <h1>Page not found</h1>
+            <p class="page-meta">The page you're looking for doesn't exist, or it may have moved.</p>
+        </div>
+
+        <p>Try one of these instead:</p>
+
+        <ul class="not-found-links">
+            <li><a href="{{ "/" | relURL }}">Home</a></li>
+            {{- range slice "/research" "/notes" "/posts" "/teaching" "/cv" "/about" }}
+            {{- with site.GetPage . }}
+            <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+            {{- end }}
+            {{- end }}
+        </ul>
+    </main>
+{{ end }}
