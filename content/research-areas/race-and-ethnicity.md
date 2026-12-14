@@ -3,4 +3,4 @@ title: "Race and Ethnicity"
 weight: 20
 ---
 
-Placeholder text: describe your work on race and ethnicity here. You might explain which aspects of racial and ethnic stratification you study, the communities, places, or historical moments you focus on, and how this area connects to your other interests. Mentioning a current project or recent publication gives readers a concrete example of the work.
+Race and ethnicity make up the second component of my research. From early on in my academic career I have held an interest in understanding race, racial conflict, and its role in American social history. As a result, I have worked to study a sociological interpretation of race broadly, focusing first and foremost on the works of W.E.B. DuBois, a founding American sociologist who unfortunately goes overlooked in many academic programs. Using his work as a base, I interpret the role of race in shaping societal structures and interactions--particularly with regards to notions of "whiteness."
