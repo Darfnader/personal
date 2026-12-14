@@ -410,16 +410,27 @@ header {
 }
 
 .course-mat:hover {
+    background-color: var(--accent-soft);
     border-color: var(--accent);
     box-shadow: 0 10px 28px var(--shadow-lg);
     transform: translateY(-3px);
+}
+
+.course-img {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 }
 
 .crsimg {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: var(--radius);
+    transition: transform var(--dur) var(--ease);
+}
+
+.course-mat:hover .crsimg {
+    transform: scale(1.04);
 }
 
 .course-text h2 {
