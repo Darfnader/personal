@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teaching Materials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://kit.fontawesome.com/82e0549b56.js" crossorigin="anonymous"></script>
+    <script src="js/theme.js"></script>
 </head>
 <body>
     <header>
@@ -24,6 +27,11 @@
             <li><a class="inactive" href="research.html">Research</a></li>
             <li><a class="inactive" href="cv.html">CV</a></li>
             <li><a class="inactive" href="about.html">About</a></li>
+            <li>
+                <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                </button>
+            </li>
         </ul>    
     </nav>
     </header>
@@ -33,70 +41,46 @@
 
         <p>Below is a curated selection of some of the teaching resources and materials I use within my courses. This will host a link to the resources (be they assignments, slides, or syllabi) that I want to make available for others to use/draw from.</p>
 
-        &nbsp;
-
         <p><b>NOTE: This section of the website is still under active construction.</b></p>
+
+        <div class="course-list">
+            <a class="course-mat" href="#">
+                <div class="course-img"><img class="crsimg" src="images/intro-plc.jpg" alt=""></div>
+                <div class="course-text">
+                    <h2>Intro to Sociology</h2>
+                    <p>A survey of the field of sociology, its theories, and key concepts. In this course we explore the sociological perspective and establish how we can use it to understand social processes, social stratification, and the world around us.</p>
+                </div>
+            </a>
+
+            <a class="course-mat" href="#">
+                <div class="course-img"><img class="crsimg" src="images/yc-img.jpg" alt=""></div>
+                <div class="course-text">
+                    <h2>Youth and Crime</h2>
+                    <p>An exploration of juvenile delinquency. This class places special focus on the types of crimes teens and adolescents commit, the role of the criminal justice system in their lives, and outcomes for those who interact with the criminal justice system from a young age.</p>
+                </div>
+            </a>
+
+            <a class="course-mat" href="#">
+                <div class="course-img"><img class="crsimg" src="images/pioneer-life.jpg" alt=""></div>
+                <div class="course-text">
+                    <h2>The Frontier Myth</h2>
+                    <p>A deep dive into a foundational mythology for western society. This course takes a broad historical survey of the origins of the frontier myth, and tracks its social implications through the ages, with specific focus on its role as a racializing metaphor and its important to cultural products.</p>
+                </div>
+            </a>
+        </div>
     </main>
-
-    <a href="#">
-    <div class="course-mat">
-  
-        <div class="course-img"><img class="crsimg" src="images/intro-plc.jpg" alt="Intro to Sociology">
-        </div>
-
-        <div class="course-text">
-            <h1>Intro to Sociology</h1>
-            <p>A survey of the field of sociology, its theories, and key concepts. In this course we explore the sociological perspective and establish how we can use it to understand social processes, social stratification, and the world around us.</p>
-        </div>
-
-   </div>
-   </a>
-
-   <a href="#">
-   <div class="course-mat">
-  
-        <div class="course-img"><img class="crsimg" src="images/yc-img.jpg" alt="Intro to Sociology">
-        </div>
-
-        <div class="course-text">
-            <h1>Youth and Crime</h1>
-            <p>An exploration of juvenile delinquency. This class places special focus on the types of crimes teens and adolescents commit, the role of the criminal justice system in their lives, and outcomes for those who interact with the criminal justice system from a young age.</p>
-        </div>
-
-   </div>
-   </a>
-
-   <a href="#">
-   <div class="course-mat">
-  
-        <div class="course-img"><img class="crsimg" src="images/pioneer-life.jpg" alt="Intro to Sociology">
-        </div>
-
-        <div class="course-text">
-            <h1>The Frontier Myth</h1>
-            <p>A deep dive into a foundational mythology for western society. This course takes a broad historical survey of the origins of the frontier myth, and tracks its social implications through the ages, with specific focus on its role as a racializing metaphor and its important to cultural products.</p>
-        </div>
-
-   </div>
-   </a>
 
    <!-- <div class="course-mob">
         <h1>Intro to Sociology</h1>
    </div>
 
-   &nbsp;
-   
     <div class="course-mob">
         <h1>Youth and Crime</h1>
    </div>
 
-   &nbsp;
-
     <div class="course-mob">
         <h1>The Frontier Myth</h1>
    </div>
-
-   &nbsp;
 
 -->
 <!--   
@@ -106,7 +90,7 @@
             <iframe class="ex-syll" src="static/INTRO-SYLLABUS-S25.pdf" frameborder="0"></iframe>
         </div>
         <div class="syll-dl">
-            <a href="static/INTRO-SYLLABUS-S25.pdf" class="download" target="_blank"><button>Download Syllabus</button></a>
+            <a href="static/INTRO-SYLLABUS-S25.pdf" class="button" target="_blank" rel="noopener">Download Syllabus</a>
         </div>
     </main>
 -->  

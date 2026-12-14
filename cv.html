@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://kit.fontawesome.com/82e0549b56.js" crossorigin="anonymous"></script>
+    <script src="js/theme.js"></script>
 </head>
 <body>
     <header>
@@ -22,8 +25,13 @@
                 </div>
             </li>
             <li><a class="inactive" href="research.html">Research</a></li>
-            <li><a class="active" href="cv.html">CV</a></li>
+            <li><a class="active" aria-current="page" href="cv.html">CV</a></li>
             <li><a class="inactive" href="about.html">About</a></li>
+            <li>
+                <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                </button>
+            </li>
         </ul>    
     </nav>
     </header>
@@ -31,10 +39,11 @@
     <main class="v-frame">
         <h1>Curriculum Vitae</h1>
         <div class="vitae">
-            <iframe class="c-v" src="static/CV-WEBSITE-DRAFT-SEARS.pdf" frameborder="0"></iframe>
+            <iframe class="c-v" src="static/CV-WEBSITE-DRAFT-SEARS.pdf" title="Curriculum Vitae (PDF)"></iframe>
+            <p class="mobile-note">Tap below to view or download the PDF.</p>
         </div>
         <div class="cv-download">
-            <a class="download" href="static/CV-WEBSITE-DRAFT-SEARS.pdf" target="_blank"><button>Download CV</button></a>
+            <a class="button" href="static/CV-WEBSITE-DRAFT-SEARS.pdf" target="_blank" rel="noopener">Download CV</a>
         </div>
     </main>
 
