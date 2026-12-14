@@ -9,4 +9,4 @@ description: "Posts and stories."
 #   first ~40 words of the post are used.
 ---
 
-Placeholder text: a sentence or two introducing your blog: what you write about here and how it differs from your academic work.
+Thoughts and observations... 🤔
