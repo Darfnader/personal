@@ -81,7 +81,7 @@ All public addresses are the same as before, so existing links keep working
 | `layouts/_default/single.html` | Text pages (About, Research, Teaching Statement) |
 | `layouts/_default/pdf.html` | PDF pages (CV, Teaching Portfolio) |
 | `layouts/index.html` | Home page |
-| `layouts/teaching-materials/list.html` | Teaching Materials page with course cards |
+| `layouts/teaching-materials/list.html` | Teaching Materials page with course cards (cards: `layouts/partials/resource-card.html`) |
 | `.gitignore` | Keeps Hugo's build output (`public/`) out of Git |
 | `layouts/partials/asset.html` | Adds a version code to CSS/JS links (see section 5, "Browser caching") |
 | `layouts/404.html` | The "Page not found" page (styles: "Page not found" section of `style.css`) |
@@ -104,7 +104,7 @@ between the `---` lines at the top of each file is **front matter**
 | Write a research-area description | `content/research-areas/<area>.md` (body text, several paragraphs are fine) |
 | Add a research area | Copy one of those files, change `title:` and `weight:` (lower = further left) |
 | Reorder research areas or course cards | Change their `weight:` numbers |
-| Edit / add a course card | `content/teaching-materials/<course>.md`: `title`, `image`, `link`, body = description |
+| Edit / add a course card | `content/teaching-materials/<course>.md`: `title`, `image`, `link`, `source`, `updated`, `label`, body = description (see section 9) |
 | Change Teaching Materials intro text | `content/teaching-materials/_index.md` |
 | Update the CV or portfolio PDF | Replace the file in `static/static/` (same name), or point `pdf:` in `content/cv.md` / `content/teaching-portfolio.md` at the new file |
 | Change the name, photo or social links on the home page | `content/_index.md` |
@@ -218,7 +218,7 @@ looks, except where noted.
   `static/css/style.css`. Desktop is unchanged.
 
 - **Research dropdown, Academic Notes and Blog** (see section 8).
-- **Research Materials page** (see section 9).
+- **Research Materials page; Teaching Materials cards restyled to match** (see section 9).
 
 ## 7. Going back
 
@@ -309,7 +309,7 @@ content/posts/
 
 ---
 
-## 9. Research Materials
+## 9. Research Materials (and Teaching Materials)
 
 Added 2026-12-13. A page of buttons that open your public Dropbox folders,
 listed under **Research → Research Materials** (`/research-materials.html`).
@@ -336,6 +336,29 @@ materials:
 - The text below the top block is the introduction shown above the cards.
 - **The three examples** are placeholders: replace or delete them.
 
+### Teaching Materials uses the same cards
+The Teaching Materials page (`/teaching-materials.html`) now uses the same
+card design, with each course's picture in place of the folder icon. Courses
+stay one `.md` file each in `content/teaching-materials/`; their front matter
+takes the same fields, except the link is called `link` (Hugo reserves `url`
+for a page's own address):
+
+```yaml
+---
+title: "Intro to Sociology"
+weight: 10                      # order on the page
+image: images/intro-plc.jpg
+link: "https://www.dropbox.com/scl/fo/...?dl=0"   # or "#" for "Link coming soon"
+source: Dropbox                 # small tag; optional
+updated: 2026-12-13             # optional
+label: "Open materials"         # button text; optional, this is the default
+---
+Course description (Markdown).
+```
+
+Before this change the whole course card was one big link; now the card is
+plain and the button is the link, as on Research Materials.
+
 ### Files added or changed
 
 | File | What |
@@ -343,4 +366,7 @@ materials:
 | `hugo.toml` | "Research Materials" added to the Research dropdown (`weight = 33`) |
 | `content/research-materials.md` | The page text and the list of folders (placeholders) |
 | `layouts/_default/materials.html` | Turns the list into cards with buttons |
-| `static/css/style.css` | New "Research Materials" section (cards stack, with a full-width button, on phones) |
+| `layouts/partials/resource-card.html` | One card; shared by both materials pages |
+| `layouts/teaching-materials/list.html` | Course cards now use the shared card |
+| `content/teaching-materials/*.md` | Added `source: Dropbox`; the old `mainClass` line removed from `_index.md` |
+| `static/css/style.css` | New "Research & Teaching Materials" section (cards stack, with a full-width button, on phones); the old "Teaching materials cards" section (`.course-mat`, `.crsimg`) removed |

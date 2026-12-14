@@ -1,9 +1,11 @@
 ---
 title: "Teaching Materials"
-mainClass: t-materials
 url: /teaching-materials.html
 # Each course card is its own .md file in this folder (ordered by weight).
 # They appear only as cards on this page and don't get pages of their own.
+# Card fields: title, weight, image, link (Dropbox share link, or "#" for
+# "Link coming soon"), source (small tag, e.g. Dropbox), updated (date,
+# optional), label (button text, default "Open materials"). Body = description.
 cascade:
   - target:
       kind: page

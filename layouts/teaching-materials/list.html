@@ -1,23 +1,25 @@
 {{- /* Teaching Materials page. Intro text: content/teaching-materials/_index.md.
        Each course card: one .md file in content/teaching-materials/
-       (front matter: title, weight, image, link; body = description). */}}
+       (front matter: title, weight, image, link, source, updated, label;
+       body = description). Cards look like the Research Materials ones:
+       layouts/partials/resource-card.html. */}}
 {{ define "main" }}
-    <main class="{{ .Params.mainClass | default "t-materials" }}">
-        <h1>{{ .Title }}</h1>
+    <main class="prose materials">
+        <div class="page-head">
+            <h1>{{ .Title }}</h1>
+        </div>
 
         {{ .Content }}
 
-        <div class="course-list">
+        <ul class="resource-list">
         {{- range .Pages.ByWeight }}
-            <a class="course-mat" href="{{ .Params.link | default "#" }}">
-                <div class="course-img"><img class="crsimg" src="{{ .Params.image | relURL }}" alt=""></div>
-                <div class="course-text">
-                    <h2>{{ .Title }}</h2>
-                    {{ .Content }}
-                </div>
-            </a>
+            {{ partial "resource-card.html" (dict
+                "title" .Title "content" .Content "image" .Params.image
+                "source" .Params.source "updated" .Params.updated
+                "url" .Params.link
+                "label" (.Params.label | default "Open materials")) }}
         {{- end }}
-        </div>
+        </ul>
     </main>
 
     {{- /* Example syllabus section, kept from the original page where it was

@@ -492,13 +492,12 @@ html {
 }
 
 /* ==========================================================================
-   Long-form pages (teaching, research, about, materials)
+   Long-form pages (teaching, research, about, notes, blog, materials)
    ========================================================================== */
 
 .t-statement,
 .a-statement,
 .r-statement,
-.t-materials,
 .prose {
     width: 100%;
     max-width: calc(var(--measure) + 2 * var(--space-5));
@@ -511,7 +510,6 @@ html {
 .t-statement h1,
 .a-statement h1,
 .r-statement h1,
-.t-materials h1,
 .prose h1,
 .v-frame h1 {
     margin-bottom: var(--space-6);
@@ -522,7 +520,6 @@ html {
 .t-statement > * + *,
 .a-statement > * + *,
 .r-statement > * + *,
-.t-materials > * + *,
 .prose > * + * {
     margin-top: 1.25em;
 }
@@ -533,68 +530,6 @@ html {
 
 .t-statement li + li {
     margin-top: var(--space-3);
-}
-
-/* ==========================================================================
-   Teaching materials cards
-   ========================================================================== */
-
-.t-materials > .course-list {
-    display: grid;
-    gap: var(--space-5);
-    margin-top: var(--space-6);
-}
-
-.course-mat {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: var(--space-5);
-    align-items: center;
-    padding: var(--space-4);
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 2px 8px var(--shadow);
-    transition: var(--transition);
-}
-
-.course-mat:hover {
-    background-color: var(--accent-soft);
-    border-color: var(--accent);
-    box-shadow: 0 10px 28px var(--shadow-lg);
-    transform: translateY(-3px);
-}
-
-.course-img {
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-}
-
-.crsimg {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    transition: transform var(--dur) var(--ease);
-}
-
-.course-mat:hover .crsimg {
-    transform: scale(1.04);
-}
-
-.course-text h2 {
-    transition: color var(--dur) var(--ease);
-}
-
-.course-mat:hover .course-text h2 {
-    color: var(--accent);
-}
-
-.course-text p {
-    margin-top: var(--space-2);
-    font-size: 0.95em;
-    line-height: 1.6;
-    color: var(--muted);
 }
 
 /* ==========================================================================
@@ -917,7 +852,8 @@ html {
 }
 
 /* ==========================================================================
-   Research Materials (layouts/_default/materials.html)
+   Research & Teaching Materials (layouts/partials/resource-card.html,
+   used by layouts/_default/materials.html and layouts/teaching-materials/list.html)
    ========================================================================== */
 
 .prose > .resource-list {
@@ -954,6 +890,46 @@ html {
     border-radius: var(--radius);
     color: var(--accent);
     background-color: var(--accent-soft);
+}
+
+/* Teaching Materials cards lead with the course picture instead, and put
+   the button under the text so longer descriptions get the room */
+.resource-card.has-thumb {
+    grid-template-columns: 11rem 1fr;
+    grid-template-rows: auto auto;
+    align-items: start;
+}
+
+.has-thumb .resource-thumb {
+    grid-row: 1 / 3;
+}
+
+.has-thumb .resource-button {
+    grid-column: 2;
+    justify-self: start;
+}
+
+.resource-thumb {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.resource-thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform var(--dur) var(--ease);
+}
+
+.resource-card:hover .resource-thumb img {
+    transform: scale(1.04);
+}
+
+.resource-desc > p + p {
+    margin-top: var(--space-2);
 }
 
 .resource-icon svg {
@@ -997,6 +973,24 @@ html {
 @media (max-width: 600px) {
     .resource-card {
         grid-template-columns: auto 1fr;
+    }
+
+    /* Course picture goes full width above the text */
+    .resource-card.has-thumb {
+        grid-template-columns: 1fr;
+    }
+
+    .has-thumb .resource-thumb {
+        grid-row: auto;
+    }
+
+    .has-thumb .resource-button {
+        grid-column: 1;
+        justify-self: stretch;
+    }
+
+    .resource-thumb img {
+        aspect-ratio: 16 / 9;
     }
 
     .resource-button {
@@ -1402,14 +1396,6 @@ html {
         align-items: center;
     }
 
-    .course-mat {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
-    }
-
-    .crsimg {
-        aspect-ratio: 16 / 9;
-    }
 }
 
 @media (max-width: 600px) {

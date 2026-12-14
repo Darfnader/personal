@@ -1,7 +1,8 @@
 {{- /* Research Materials page: links to shared folders (Dropbox, OSF, etc.).
        Used by content/research-materials.md (`layout: materials`); the folders
        are listed in that file's `materials:` front matter.
-       Styles: "Research Materials" section of css/style.css. */}}
+       Each card: layouts/partials/resource-card.html.
+       Styles: "Research & Teaching Materials" section of css/style.css. */}}
 {{ define "main" }}
     <main class="prose materials">
         <div class="page-head">
@@ -13,29 +14,9 @@
         {{- with .Params.materials }}
         <ul class="resource-list">
         {{- range . }}
-            <li class="resource-card">
-                <span class="resource-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.25h8.8A1.5 1.5 0 0 1 21 9.75v8.75A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>
-                </span>
-                <div class="resource-body">
-                    <h2>{{ .title }}</h2>
-                    {{- with .description }}
-                    <p class="resource-desc">{{ . }}</p>
-                    {{- end }}
-                    {{- if or .source .updated }}
-                    <p class="page-meta resource-meta">
-                        {{- with .source }}<span class="post-type">{{ . }}</span>{{ end }}
-                        {{- with .updated }}<span>Updated {{ time.Format "January 2, 2006" . }}</span>{{ end }}
-                    </p>
-                    {{- end }}
-                </div>
-                {{- $label := .label | default "Open folder" }}
-                {{- if and .url (ne .url "#") }}
-                <a class="button resource-button" href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ $label }}: {{ .title }} (opens in a new tab)">{{ $label }} <span aria-hidden="true">↗</span></a>
-                {{- else }}
-                <span class="button resource-button is-disabled">Link coming soon</span>
-                {{- end }}
-            </li>
+            {{ partial "resource-card.html" (dict
+                "title" .title "desc" .description "source" .source
+                "updated" .updated "url" .url "label" .label) }}
         {{- end }}
         </ul>
         {{- end }}
