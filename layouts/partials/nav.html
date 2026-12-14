@@ -1,0 +1,28 @@
+{{- /* Site navigation, built from [menus] in hugo.toml.
+       Same markup and class names as the original hand-written nav. */}}
+    <nav class="topnav">
+        <ul class="nav_links">
+        {{- $page := . }}
+        {{- range site.Menus.main }}
+            {{- if .HasChildren }}
+            <li>
+                <div class="dropdown">
+                    <button class="drpbtn{{ if $page.HasMenuCurrent "main" . }} active{{ end }}">{{ .Name }}</button>
+                    <div class="dropdown-content">
+                    {{- range .Children }}
+                        <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+                    {{- end }}
+                    </div>
+                </div>
+            </li>
+            {{- else }}
+            <li><a {{ if $page.IsMenuCurrent "main" . }}class="active" aria-current="page" {{ end }}href="{{ .URL }}">{{ .Name }}</a></li>
+            {{- end }}
+        {{- end }}
+            <li>
+                <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                </button>
+            </li>
+        </ul>
+    </nav>

@@ -1,0 +1,44 @@
+{{- /* Home page. Text/settings: content/_index.md.
+       Research-area pills: one .md file each in content/research-areas/. */}}
+{{ define "head" }}
+    <script src="{{ "js/research-areas.js" | relURL }}"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
+{{- end }}
+
+{{ define "main" }}
+    {{- $areas := (site.GetPage "/research-areas").Pages.ByWeight }}
+    <main class="public-id">
+        <section class="personal-id">
+            <img class="prof-id" src="{{ .Params.photo | relURL }}" alt="{{ .Params.photoAlt }}">
+            <h1>{{ .Title }}</h1>
+        </section>
+        <section class="research-areas">
+            <!-- Research-area pills: clicking is handled by js/research-areas.js -->
+            <ul class="topics">
+            {{- range $areas }}
+                <li><button class="highlight topic-btn" type="button" aria-expanded="false" aria-controls="area-{{ .File.ContentBaseName }}">{{ .Title }}</button></li>
+            {{- end }}
+            </ul>
+            {{ range $areas }}
+            <div class="topic-panel" id="area-{{ .File.ContentBaseName }}">
+                <div class="topic-panel-inner">
+                    <div class="topic-card">
+                        {{ .Content }}
+                    </div>
+                </div>
+            </div>
+            {{- end }}
+        </section>
+        <ul class="socials">
+        {{- range .Params.socials }}
+            <li>
+                <a href="{{ .url }}" class="soc"{{ if ne .url "#" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ .name }}">
+                <i class="{{ .icon }}" aria-hidden="true"></i>
+                </a>
+            </li>
+        {{- end }}
+        </ul>
+    </main>
+{{ end }}

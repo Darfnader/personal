@@ -1,0 +1,36 @@
+{{- /* Teaching Materials page. Intro text: content/teaching-materials/_index.md.
+       Each course card: one .md file in content/teaching-materials/
+       (front matter: title, weight, image, link; body = description). */}}
+{{ define "main" }}
+    <main class="{{ .Params.mainClass | default "t-materials" }}">
+        <h1>{{ .Title }}</h1>
+
+        {{ .Content }}
+
+        <div class="course-list">
+        {{- range .Pages.ByWeight }}
+            <a class="course-mat" href="{{ .Params.link | default "#" }}">
+                <div class="course-img"><img class="crsimg" src="{{ .Params.image | relURL }}" alt=""></div>
+                <div class="course-text">
+                    <h2>{{ .Title }}</h2>
+                    {{ .Content }}
+                </div>
+            </a>
+        {{- end }}
+        </div>
+    </main>
+
+    {{- /* Example syllabus section, kept from the original page where it was
+           commented out. To use it, move it inside <main> above.
+
+    <main class="v-frame">
+        <h1>Example Syllabus</h1>
+        <div class="syllabus">
+            <iframe class="ex-syll" src="{{ "static/INTRO-SYLLABUS-S25.pdf" | relURL }}" frameborder="0"></iframe>
+        </div>
+        <div class="syll-dl">
+            <a href="{{ "static/INTRO-SYLLABUS-S25.pdf" | relURL }}" class="button" target="_blank" rel="noopener">Download Syllabus</a>
+        </div>
+    </main>
+    */}}
+{{ end }}

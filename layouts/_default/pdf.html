@@ -1,0 +1,20 @@
+{{- /* PDF pages (CV, Teaching Portfolio). Used when a page sets "layout: pdf".
+       Front matter: pdf (file path), downloadLabel (button text). */}}
+{{ define "head" }}
+    <script src="{{ "js/pdf-viewer.js" | relURL }}" defer></script>
+{{- end }}
+
+{{ define "main" }}
+    {{- $pdf := .Params.pdf | relURL }}
+    <main class="v-frame">
+        <h1>{{ .Title }}</h1>
+        <div class="cv-download">
+            <a class="button" href="{{ $pdf }}" target="_blank" rel="noopener">{{ .Params.downloadLabel }}</a>
+        </div>
+        <!-- Pages are drawn by js/pdf-viewer.js -->
+        <div class="pdf-viewer" data-pdf="{{ $pdf }}">
+            <p class="pdf-status">Loading {{ .LinkTitle }}…</p>
+            <p class="pdf-fallback">The preview couldn't load. Use the {{ .Params.downloadLabel }} button above to open the PDF.</p>
+        </div>
+    </main>
+{{ end }}

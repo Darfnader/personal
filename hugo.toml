@@ -1,0 +1,69 @@
+# Hugo configuration for dylansears.org
+# See HUGO-CONVERSION.md for how this site is organized.
+
+baseURL = "https://dylansears.org/"
+locale = "en-US"
+title = "Dylan Sears"
+
+# Keep the old addresses (about.html, cv.html...) instead of Hugo's default /about/,
+# so existing links to the site keep working.
+uglyURLs = true
+
+# This site has no blog/tags yet, so skip the extra pages Hugo would generate.
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+
+[markup.goldmark.extensions.typographer]
+  # Leave quotes and dashes exactly as typed (don't auto-convert to curly quotes).
+  disable = true
+
+[markup.goldmark.renderer]
+  # Allow plain HTML inside .md files when Markdown isn't enough.
+  unsafe = true
+
+# ---------------------------------------------------------------------------
+# Navigation menu. "weight" sets the order; "parent" puts an item in a dropdown.
+# The current page is highlighted automatically.
+# ---------------------------------------------------------------------------
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+
+  [[menus.main]]
+    name = "Teaching"
+    identifier = "teaching"
+    weight = 20
+
+  [[menus.main]]
+    name = "Teaching Statement"
+    pageRef = "/teaching"
+    parent = "teaching"
+    weight = 21
+
+  [[menus.main]]
+    name = "Teaching Materials"
+    pageRef = "/teaching-materials"
+    parent = "teaching"
+    weight = 22
+
+  [[menus.main]]
+    name = "Teaching Portfolio"
+    pageRef = "/teaching-portfolio"
+    parent = "teaching"
+    weight = 23
+
+  [[menus.main]]
+    name = "Research"
+    pageRef = "/research"
+    weight = 30
+
+  [[menus.main]]
+    name = "CV"
+    pageRef = "/cv"
+    weight = 40
+
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 50
