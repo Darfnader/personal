@@ -15,7 +15,4 @@ socials:
   - name: ORCID
     url: "https://orcid.org/0009-0005-6198-006X"
     icon: "fa-brands fa-orcid"
-  - name: Blog
-    url: "/posts/"
-    icon: "fa-solid fa-blog"
 ---
