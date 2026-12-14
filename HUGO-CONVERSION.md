@@ -82,6 +82,7 @@ All public addresses are the same as before, so existing links keep working
 | `layouts/index.html` | Home page |
 | `layouts/teaching-materials/list.html` | Teaching Materials page with course cards |
 | `.gitignore` | Keeps Hugo's build output (`public/`) out of Git |
+| `.github/workflows/hugo.yml` | Tells GitHub how to build and publish the Hugo site (see section 5) |
 | `HUGO-CONVERSION.md` | This document |
 
 ---
@@ -129,13 +130,29 @@ files, the same kind of files the `main` branch has now.
 
 ### Going live (not done yet)
 dylansears.org is still served from the `main` branch's HTML files, so nothing
-on the `hugo` branch is live. When you're ready to switch:
-1. GitHub repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Add Hugo's official GitHub Pages workflow (`.github/workflows/hugo.yml`; GitHub
-   suggests it under "Browse all workflows", or see gohugo.io → Host on GitHub Pages).
-3. Merge `hugo` into `main`. From then on, every push rebuilds and publishes the site.
+on the `hugo` branch is live. The build instructions for GitHub are already in
+`.github/workflows/hugo.yml` (added 2026-12-13). It runs only on pushes to
+`main` and only once Pages is switched to GitHub Actions, so it's inactive for now.
 
-`static/CNAME` makes sure the custom domain carries over to the built site.
+To switch:
+1. **Keep a copy of the HTML site as a branch** (optional but recommended):
+   `git switch main`, then `git switch -c html-site`, then `git push -u origin html-site`.
+2. **GitHub repo → Settings → Pages → Build and deployment → Source:** change
+   "Deploy from a branch" to **GitHub Actions**. The current site stays up
+   until the next deployment replaces it.
+3. **Check the custom domain** on that same Settings → Pages screen: it should
+   still say `dylansears.org` with "Enforce HTTPS" ticked. With GitHub Actions
+   publishing, *this setting* is what controls the domain (the `CNAME` file is
+   not used for it).
+4. **Merge `hugo` into `main`:** on GitHub, open a pull request from `hugo` →
+   `main` and merge it. That push starts the workflow.
+5. **Watch it run** in the repo's **Actions** tab (about a minute). A green check
+   means it's live. Then check dylansears.org.
+
+From then on, every push to `main` rebuilds and publishes the site.
+
+**To go back** to the HTML site: set Source back to "Deploy from a branch",
+pick the `html-site` branch (folder `/ (root)`), and save.
 
 ---
 
