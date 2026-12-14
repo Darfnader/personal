@@ -80,6 +80,12 @@ summaryLength = 40
     weight = 32
 
   [[menus.main]]
+    name = "Research Materials"
+    pageRef = "/research-materials"
+    parent = "research"
+    weight = 33
+
+  [[menus.main]]
     name = "Blog"
     pageRef = "/posts"
     weight = 45
