@@ -1,5 +1,5 @@
 ---
-title: "Example Topic: Social Theory"
+title: "Placeholder Topic: Social Theory"
 description: "Placeholder topic. Rename this folder and edit this file, or delete the folder."
 weight: 10
 ---

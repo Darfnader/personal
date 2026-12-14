@@ -1,5 +1,5 @@
 ---
-title: "Example Note: A Short Note"
+title: "Placeholder Note: A Short Note"
 description: "A note without the \"On this page\" box."
 date: 2026-12-13
 weight: 20

@@ -1,5 +1,5 @@
 ---
-title: "Example Note: Reading Notes Template"
+title: "Placeholder Note: Reading Notes Template"
 description: "Shows the formatting available in a note."
 date: 2026-12-13
 weight: 10
@@ -11,7 +11,7 @@ Placeholder text: this example shows the Markdown formatting available in a note
 
 ## Summary
 
-A short paragraph summarizing the reading or concept. You can use **bold**, *italics*, and [links to other sites](https://orcid.org/0009-0005-6198-006X).
+Short summary
 
 ## Key concepts
 

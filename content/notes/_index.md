@@ -9,4 +9,4 @@ description: "A table of contents for my collected notes, organized by topic."
 #   weight they're ordered by date, then title.
 ---
 
-Placeholder text: introduce your notes here. You might explain what these notes are (reading notes, lecture notes, theory summaries), who they're for, and how others are welcome to use or cite them.
+This is where my collected (un)polished notes live, feel free to take and use them as you please! Please note, I only include notes where I think my summary is beneficial or my insight is helpful. So the monstrosity that are my notes on *Capital* are not present. 
