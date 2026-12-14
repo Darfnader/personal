@@ -218,6 +218,7 @@ looks, except where noted.
   `static/css/style.css`. Desktop is unchanged.
 
 - **Research dropdown, Academic Notes and Blog** (see section 8).
+- **Research Materials page** (see section 9).
 
 ## 7. Going back
 
@@ -305,3 +306,41 @@ content/posts/
 | `layouts/partials/nav.html` | Highlighting for pages inside a section |
 | `layouts/index.html` | Internal social links open in the same tab |
 | `static/css/style.css` | New "Academic Notes & Blog" section; `.prose` added to the long-form page rules so these pages share their width and spacing |
+
+---
+
+## 9. Research Materials
+
+Added 2026-12-13. A page of buttons that open your public Dropbox folders,
+listed under **Research → Research Materials** (`/research-materials.html`).
+
+### Editing it: `content/research-materials.md`
+Everything lives in the top block of this one file. Each folder is an entry
+under `materials:`:
+
+```yaml
+materials:
+  - title: "Dissertation Archival Sources"
+    description: "One or two sentences about what's inside."
+    url: "https://www.dropbox.com/scl/fo/...?dl=0"
+    source: Dropbox          # small label; optional
+    updated: 2026-12-13      # shows "Updated December 13, 2026"; optional
+    label: "Open folder"     # button text; optional, this is the default
+```
+
+- **Getting the link:** in Dropbox, *Share → Copy link* on the folder. A link
+  ending `?dl=0` opens Dropbox's folder preview; `?dl=1` downloads it as a zip.
+- **Not ready yet?** Leave `url: "#"` and the button shows a greyed-out
+  "Link coming soon" instead of a link.
+- Buttons open in a new tab. Entries appear in the order you list them.
+- The text below the top block is the introduction shown above the cards.
+- **The three examples** are placeholders: replace or delete them.
+
+### Files added or changed
+
+| File | What |
+|---|---|
+| `hugo.toml` | "Research Materials" added to the Research dropdown (`weight = 33`) |
+| `content/research-materials.md` | The page text and the list of folders (placeholders) |
+| `layouts/_default/materials.html` | Turns the list into cards with buttons |
+| `static/css/style.css` | New "Research Materials" section (cards stack, with a full-width button, on phones) |
