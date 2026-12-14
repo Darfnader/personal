@@ -1,0 +1,8 @@
+{{- /* Address of a CSS/JS file in static/, with a version code made from its
+       contents: "css/style.css" → "/css/style.css?v=3f9a1c2b".
+       When the file changes, the code changes, so visitors' browsers fetch the
+       new file instead of reusing an old saved copy with new pages.
+       Usage: <link rel="stylesheet" href="{{ partial "asset.html" "css/style.css" }}"> */ -}}
+{{- $file := . -}}
+{{- $version := readFile (path.Join "static" $file) | md5 | truncate 8 "" -}}
+{{- return printf "%s?v=%s" ($file | relURL) $version -}}

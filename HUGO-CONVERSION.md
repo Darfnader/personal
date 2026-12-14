@@ -10,8 +10,9 @@ What was done on 2026-12-13 to turn the hand-written HTML site into a
 | Item | Where / what |
 |---|---|
 | Backup of the original site | `..\personal-presence-archive-2026-12-13\` (full copy, including Git history) |
-| Hugo version of the site | Git branch **`hugo`** in this repo |
-| Original HTML site | Git branch **`main`**, unchanged. It is still what dylansears.org serves |
+| Hugo version of the site | Git branch **`main`** (built on the `hugo` branch, merged 2026-12-14). Live on dylansears.org |
+| Original HTML site | The archive folder below, and `main`'s history before the merge |
+| Hosting | **Cloudflare Pages** builds the site from GitHub on every push to `main` (see section 5) |
 | Page text | Now in `.md` files under `content/` |
 | Your CSS / JS / images / PDFs | Unchanged, moved into `static/` (one small CSS edit, see section 6) |
 | Header + navigation | Written once in `layouts/partials/nav.html`; menu items listed in `hugo.toml` |
@@ -82,7 +83,7 @@ All public addresses are the same as before, so existing links keep working
 | `layouts/index.html` | Home page |
 | `layouts/teaching-materials/list.html` | Teaching Materials page with course cards |
 | `.gitignore` | Keeps Hugo's build output (`public/`) out of Git |
-| `.github/workflows/hugo.yml` | Tells GitHub how to build and publish the Hugo site (see section 5) |
+| `layouts/partials/asset.html` | Adds a version code to CSS/JS links (see section 5, "Browser caching") |
 | `HUGO-CONVERSION.md` | This document |
 
 ---
@@ -107,7 +108,7 @@ between the `---` lines at the top of each file is **front matter**
 | Update the CV or portfolio PDF | Replace the file in `static/static/` (same name), or point `pdf:` in `content/cv.md` / `content/teaching-portfolio.md` at the new file |
 | Change the name, photo or social links on the home page | `content/_index.md` |
 | Add / reorder / rename menu items | `[menus]` section of `hugo.toml` |
-| Change colors, spacing, fonts | `static/css/style.css` (unchanged from main; same design tokens at the top) |
+| Change colors, spacing, fonts | `static/css/style.css` (colors, spacing and fonts are set as variables at the top) |
 
 Research-area and course files never become pages of their own. They only
 show up inside the home page and the Teaching Materials page (this is the
@@ -119,40 +120,47 @@ show up inside the home page and the Teaching Materials page (this is the
 
 ### Preview on your computer
 1. Install Hugo once: `winget install Hugo.Hugo.Extended`, then restart VS Code.
-2. In the VS Code terminal, on the `hugo` branch: `hugo server`
+2. In the VS Code terminal: `hugo server`
 3. Open http://localhost:1313. The page reloads automatically whenever you save a file.
 
 (The PDF viewer works here too, because `hugo server` is a real web server.)
 
 ### Build the finished site
-`hugo` writes the complete site to `public/`. Those are plain HTML, CSS and JS
-files, the same kind of files the `main` branch has now.
+`hugo` writes the complete site to `public/` (plain HTML, CSS and JS files).
+You don't need to do this to publish; Cloudflare runs it for you.
 
-### Going live (not done yet)
-dylansears.org is still served from the `main` branch's HTML files, so nothing
-on the `hugo` branch is live. The build instructions for GitHub are already in
-`.github/workflows/hugo.yml` (added 2026-12-13). It runs only on pushes to
-`main` and only once Pages is switched to GitHub Actions, so it's inactive for now.
+### How publishing works
+```
+edit files → commit → git push (GitHub, main branch)
+                            │
+                            ▼
+   Cloudflare Pages notices the new commit, runs Hugo,
+   and publishes the public/ folder  →  dylansears.org (≈1–2 min)
+```
 
-To switch:
-1. **Keep a copy of the HTML site as a branch** (optional but recommended):
-   `git switch main`, then `git switch -c html-site`, then `git push -u origin html-site`.
-2. **GitHub repo → Settings → Pages → Build and deployment → Source:** change
-   "Deploy from a branch" to **GitHub Actions**. The current site stays up
-   until the next deployment replaces it.
-3. **Check the custom domain** on that same Settings → Pages screen: it should
-   still say `dylansears.org` with "Enforce HTTPS" ticked. With GitHub Actions
-   publishing, *this setting* is what controls the domain (the `CNAME` file is
-   not used for it).
-4. **Merge `hugo` into `main`:** on GitHub, open a pull request from `hugo` →
-   `main` and merge it. That push starts the workflow.
-5. **Watch it run** in the repo's **Actions** tab (about a minute). A green check
-   means it's live. Then check dylansears.org.
+- **Every push to `main` goes live.** Preview first with `hugo server`.
+- **Cloudflare project:** Workers & Pages → **dylan-sears-personal**. DNS for
+  `dylansears.org` and `www` are CNAMEs to `dylan-sears-personal.pages.dev`.
+- **Build settings** (Settings → Build): build command `hugo --gc`, output
+  directory `public`, and the variable `HUGO_VERSION` = `0.172.2`
+  (Settings → Variables and Secrets). To use a newer Hugo later, change that
+  variable, after testing locally with the same version.
+- **Build history and errors:** the project's **Deployments** tab. If a build
+  fails, the previous version stays live; open the failed build to read its log.
+- **Cloudflare drops `.html` from addresses:** `/about.html` redirects to
+  `/about`. Old links keep working.
+- **Unknown addresses show the home page** (there's no custom 404 page yet).
+- GitHub Pages is **unpublished**; it isn't used. The `static/CNAME` file is
+  left over from GitHub Pages and is harmless.
 
-From then on, every push to `main` rebuilds and publishes the site.
-
-**To go back** to the HTML site: set Source back to "Deploy from a branch",
-pick the `html-site` branch (folder `/ (root)`), and save.
+### Browser caching
+Cloudflare tells browsers they may reuse saved CSS/JS files for up to 4 hours.
+To stop a visitor's browser from mixing an old stylesheet with new pages (which
+breaks the layout), every CSS/JS link gets a version code made from the file's
+contents, e.g. `/css/style.css?v=ad1b5e55`. When a file changes, its code
+changes and browsers fetch the new one. This is automatic
+(`layouts/partials/asset.html`). If you add a new CSS or JS file, link it the
+same way: `{{ partial "asset.html" "js/my-file.js" }}`.
 
 ---
 
@@ -189,7 +197,7 @@ looks, except where noted.
 
 ---
 
-### Changes made after the conversion (hugo branch only)
+### Changes made after the conversion
 
 - **Pinned navigation bar (desktop).** The header now stays at the top while the page
   scrolls underneath it, with a lightly blurred background and a soft shadow that
@@ -211,15 +219,18 @@ looks, except where noted.
 
 ## 7. Going back
 
-- `git switch main` returns to the original HTML site at any time. The two
-  branches are independent.
-- The archive folder in section 2 is a second, separate safety copy.
+- **The original HTML site** is in the archive folder (section 2) and in `main`'s
+  history: commit `3a823a0` is the last HTML version. To view it:
+  `git switch --detach 3a823a0` (then `git switch main` to come back).
+- **Undoing a bad change** that went live: `git revert <commit>` then push.
+  Cloudflare rebuilds the previous state within a couple of minutes.
+- The `hugo` branch is merged into `main` and no longer needed.
 
 ---
 
 ## 8. Academic Notes and Blog
 
-Added 2026-12-13 (hugo branch only).
+Added 2026-12-13.
 
 ### Menu
 - **Research** is now a dropdown (like Teaching) with **Research Statement**

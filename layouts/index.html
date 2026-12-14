@@ -1,7 +1,7 @@
 {{- /* Home page. Text/settings: content/_index.md.
        Research-area pills: one .md file each in content/research-areas/. */}}
 {{ define "head" }}
-    <script src="{{ "js/research-areas.js" | relURL }}"></script>
+    <script src="{{ partial "asset.html" "js/research-areas.js" }}"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
