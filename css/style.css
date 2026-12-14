@@ -304,6 +304,20 @@ header {
     box-shadow: 0 6px 20px var(--shadow);
 }
 
+/* --------------------------------------------------------------------------
+   Research areas: pills that open a description panel below the row.
+   Click handling lives in js/research-areas.js. Without JS, every panel
+   is shown open (the collapsed styles below only apply under html.js).
+   -------------------------------------------------------------------------- */
+
+.research-areas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 38rem;
+}
+
 .topics {
     display: flex;
     flex-wrap: wrap;
@@ -313,13 +327,76 @@ header {
 }
 
 .highlight {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     padding: var(--space-2) var(--space-4);
+    border: none;
     border-radius: 999px;
     color: var(--inverse-fg);
     background-color: var(--inverse-bg);
     font-size: 0.95rem;
     font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+/* Small chevron hints that the pill can be opened; it flips when open */
+.highlight::after {
+    content: "";
+    width: 0.38em;
+    height: 0.38em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--dur) var(--ease);
+}
+
+.highlight:hover {
+    color: var(--accent);
+    background-color: var(--accent-soft);
+}
+
+.highlight[aria-expanded="true"] {
+    color: var(--inverse-fg);
+    background-color: var(--accent);
+}
+
+.highlight[aria-expanded="true"]::after {
+    transform: translateY(15%) rotate(225deg);
+}
+
+/* Panels collapse by animating grid rows from 0fr to 1fr (smooth both ways) */
+.topic-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    width: 100%;
+    transition:
+        grid-template-rows 300ms var(--ease),
+        opacity 300ms var(--ease),
+        visibility 300ms var(--ease);
+}
+
+.topic-panel-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.topic-panel p {
+    margin-top: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    color: var(--muted);
+    line-height: 1.7;
+    text-align: left;
+}
+
+.js .topic-panel:not(.is-open) {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
 }
 
 .socials {

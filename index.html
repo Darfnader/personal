@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/theme.js"></script>
+    <script src="js/research-areas.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
@@ -46,11 +47,30 @@
             <img class="prof-id" src="images/personal-2.jpg" alt="Portrait of Dylan Sears">
             <h1>Dylan Sears</h1>
         </section>
-        <ul class="topics">
-            <li><span class="highlight">Criminology</span></li>
-            <li><span class="highlight">Race and Ethnicity</span></li>
-            <li><span class="highlight">Comparative-Historical Methods</span></li>
-        </ul>
+        <section class="research-areas">
+            <!-- Research-area pills: clicking is handled by js/research-areas.js -->
+            <ul class="topics">
+                <li><button class="highlight topic-btn" type="button" aria-expanded="false" aria-controls="area-criminology">Criminology</button></li>
+                <li><button class="highlight topic-btn" type="button" aria-expanded="false" aria-controls="area-race">Race and Ethnicity</button></li>
+                <li><button class="highlight topic-btn" type="button" aria-expanded="false" aria-controls="area-methods">Comparative-Historical Methods</button></li>
+            </ul>
+
+            <div class="topic-panel" id="area-criminology">
+                <div class="topic-panel-inner">
+                    <p>Placeholder text: describe your work in criminology here. You might summarize the questions that drive your research in this area, the theoretical perspectives you draw on, and the projects, publications, or courses connected to it. A few sentences about where this work is heading next can help readers see how it fits into your broader research agenda.</p>
+                </div>
+            </div>
+            <div class="topic-panel" id="area-race">
+                <div class="topic-panel-inner">
+                    <p>Placeholder text: describe your work on race and ethnicity here. You might explain which aspects of racial and ethnic stratification you study, the communities, places, or historical moments you focus on, and how this area connects to your other interests. Mentioning a current project or recent publication gives readers a concrete example of the work.</p>
+                </div>
+            </div>
+            <div class="topic-panel" id="area-methods">
+                <div class="topic-panel-inner">
+                    <p>Placeholder text: describe your use of comparative-historical methods here. You might outline the kinds of archives, sources, and cases you work with, how historical analysis informs your ethnographic or contemporary research, and what this approach makes visible that other methods might miss. A short example from your own research can make the method tangible.</p>
+                </div>
+            </div>
+        </section>
         <ul class="socials">
             <li>
                 <a href="https://bsky.app/profile/dylansears.bsky.social" class="soc" target="_blank" rel="noopener" aria-label="Bluesky">
